@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 
 namespace ClothingShop
@@ -29,7 +30,13 @@ namespace ClothingShop
 
         public Item FindItemByID(string id)
         {
-            return _items.FirstOrDefault(i => i.ItemID == id);
+            var item = _items.FirstOrDefault(i => i.ItemID == id);
+            if (item == null)
+            {
+                MessageBox.Show("Selected item not found in inventory.");
+                return null;
+            }
+            return item;
         }
 
         public Item FindItem(string brand, string type, string size)
@@ -38,17 +45,6 @@ namespace ClothingShop
                 i.Brand.Equals(brand, StringComparison.OrdinalIgnoreCase) && //ignores case sensitivity
                 i.Type.Equals(type, StringComparison.OrdinalIgnoreCase) &&
                 i.Size.Equals(size, StringComparison.OrdinalIgnoreCase));
-        }
-
-        public bool IncreaseStock(string id, int qty)
-        {
-            var item = FindItemByID(id);
-            if (item != null)  //Checks if item exists
-            {
-                item.Quantity += qty;
-                return true;
-            }
-            return false;
         }
 
         public bool ReduceStock(string id, int qty)

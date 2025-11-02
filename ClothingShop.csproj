@@ -46,11 +46,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FormAddProductToCart.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormAddProductToCart.Designer.cs">
+      <DependentUpon>FormAddProductToCart.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormInventory.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="FormInventory.Designer.cs">
       <DependentUpon>FormInventory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormQuantityRemove.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormQuantityRemove.Designer.cs">
+      <DependentUpon>FormQuantityRemove.cs</DependentUpon>
     </Compile>
     <Compile Include="FormSale.cs">
       <SubType>Form</SubType>
@@ -65,8 +77,14 @@
     <Compile Include="Sale.cs" />
     <Compile Include="SaleItem.cs" />
     <Compile Include="SaleRecord.cs" />
+    <EmbeddedResource Include="FormAddProductToCart.resx">
+      <DependentUpon>FormAddProductToCart.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FormInventory.resx">
       <DependentUpon>FormInventory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FormQuantityRemove.resx">
+      <DependentUpon>FormQuantityRemove.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormSale.resx">
       <DependentUpon>FormSale.cs</DependentUpon>

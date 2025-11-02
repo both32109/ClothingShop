@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 
 namespace ClothingShop
 {
@@ -40,13 +41,10 @@ namespace ClothingShop
 
             if (existingItem != null)
             {
-                existingItem.QuantityBought -= saleItem.QuantityBought;
-            }
-
-            if (existingItem.QuantityBought <= saleItem.QuantityBought)
-            {
                 ItemsSold.Remove(saleItem);
+                return;
             }
+            MessageBox.Show("Item does not exist.");
         }
 
         public void RemoveSaleItemMultiple(SaleItem saleItem,int qty)
@@ -58,9 +56,9 @@ namespace ClothingShop
                 existingItem.QuantityBought -= qty;
             }
 
-            if (existingItem.QuantityBought <= qty)
+            if (existingItem.QuantityBought <= 0)
             {
-                ItemsSold.Remove(saleItem);
+                ItemsSold.Remove(existingItem);
             }
         }
 

@@ -43,6 +43,7 @@
             this.dgvCart = new System.Windows.Forms.DataGridView();
             this.label6 = new System.Windows.Forms.Label();
             this.btnRemove = new System.Windows.Forms.Button();
+            this.btnRemoveQuantity = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).BeginInit();
             this.SuspendLayout();
@@ -174,7 +175,7 @@
             // btnCheckInventory
             // 
             this.btnCheckInventory.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCheckInventory.Location = new System.Drawing.Point(967, 256);
+            this.btnCheckInventory.Location = new System.Drawing.Point(967, 219);
             this.btnCheckInventory.Name = "btnCheckInventory";
             this.btnCheckInventory.Size = new System.Drawing.Size(216, 82);
             this.btnCheckInventory.TabIndex = 6;
@@ -195,6 +196,7 @@
             // 
             // dgvCart
             // 
+            this.dgvCart.AllowUserToAddRows = false;
             this.dgvCart.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCart.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCart.Location = new System.Drawing.Point(124, 470);
@@ -220,7 +222,7 @@
             // btnRemove
             // 
             this.btnRemove.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnRemove.Location = new System.Drawing.Point(681, 256);
+            this.btnRemove.Location = new System.Drawing.Point(681, 219);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(216, 82);
             this.btnRemove.TabIndex = 9;
@@ -228,11 +230,23 @@
             this.btnRemove.UseVisualStyleBackColor = true;
             this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
             // 
+            // btnRemoveQuantity
+            // 
+            this.btnRemoveQuantity.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRemoveQuantity.Location = new System.Drawing.Point(681, 318);
+            this.btnRemoveQuantity.Name = "btnRemoveQuantity";
+            this.btnRemoveQuantity.Size = new System.Drawing.Size(216, 82);
+            this.btnRemoveQuantity.TabIndex = 10;
+            this.btnRemoveQuantity.Text = "Remove Product Quantity";
+            this.btnRemoveQuantity.UseVisualStyleBackColor = true;
+            this.btnRemoveQuantity.Click += new System.EventHandler(this.btnRemoveQuantity_Click);
+            // 
             // FormSale
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1241, 895);
+            this.Controls.Add(this.btnRemoveQuantity);
             this.Controls.Add(this.btnRemove);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.dgvCart);
@@ -249,7 +263,7 @@
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtBrand);
             this.Name = "FormSale";
-            this.Text = "Form1";
+            this.Text = "Enter Product";
             this.Load += new System.EventHandler(this.Form1_Load);
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).EndInit();
@@ -275,6 +289,7 @@
         private System.Windows.Forms.DataGridView dgvCart;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button btnRemove;
+        private System.Windows.Forms.Button btnRemoveQuantity;
     }
 }
 

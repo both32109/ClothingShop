@@ -82,7 +82,25 @@ namespace ClothingShop
 
         private void btnCheckInventory_Click(object sender, EventArgs e)
         {
-            new FormInventory(_inventory).ShowDialog();
+            using (var invForm = new FormInventory(_inventory))
+            {
+                // Show the form and WAIT for user to finish selecting an item
+                if (invForm.ShowDialog() == DialogResult.OK)
+                {
+                    Item itemToBuy = invForm.ItemToBuy;
+                    int quantityToAdd = invForm.QuantityToAdd;
+
+                    // Create and add SaleItem to the current sale
+                    var tempSaleItem = new SaleItem(itemToBuy, quantityToAdd);
+                    _currentSale.AddSaleItem(tempSaleItem);
+
+                    RefreshCart();
+
+                    MessageBox.Show(
+                        $"{tempSaleItem.Item.Brand.ToUpper()} - {tempSaleItem.Item.Type.ToUpper()} ({tempSaleItem.Item.Size.ToUpper()}) x{tempSaleItem.QuantityBought} added to cart!"
+                    );
+                }
+            }
         }
 
         private void btnAdd_Click(object sender, EventArgs e)
@@ -115,7 +133,7 @@ namespace ClothingShop
             _currentSale.AddSaleItem(saleItem);
 
             RefreshCart();
-            MessageBox.Show($"{brand} {type} added to cart!");
+            MessageBox.Show($"{brand.ToUpper()} - {type.ToUpper()} ({size.ToUpper()}) x{qty} added to cart!");
 
             // Clear textboxes for next entry
             txtBrand.Clear();
@@ -124,19 +142,26 @@ namespace ClothingShop
             numQuantity.Value = 0;
         }
 
-        private void btnRemove_Click(object sender, EventArgs e)
+        public bool CheckRow()
         {
             if (dgvCart.Rows.Count == 0)
             {
                 MessageBox.Show("The cart is empty — there are no items to remove.");
-                return;
+                return false;
             }
 
             if (dgvCart.SelectedRows.Count == 0)
             {
                 MessageBox.Show("Please select a row to remove.");
-                return;
+                return false;
             }
+            return true;
+        }
+
+        private void btnRemove_Click(object sender, EventArgs e)
+        {
+            if (!CheckRow())
+                return;
 
             DataGridViewRow selectedRow = dgvCart.SelectedRows[0];
             string selectedItemID = Convert.ToString(selectedRow.Cells["ItemID"].Value);
@@ -152,6 +177,36 @@ namespace ClothingShop
             else
             {
                 MessageBox.Show("Item not found in the cart.");
+            }
+        }
+
+        private void btnRemoveQuantity_Click(object sender, EventArgs e)
+        {
+            if (!CheckRow())
+                return;
+
+            DataGridViewRow selectedRow = dgvCart.SelectedRows[0];
+            string selectedItemID = Convert.ToString(selectedRow.Cells["ItemID"].Value);
+
+            SaleItem itemToRemove = _currentSale.ItemsSold.FirstOrDefault(itemSold => itemSold.Item.ItemID == selectedItemID);
+
+            if (itemToRemove == null)
+            {
+                MessageBox.Show("Item not found in the cart.");
+                return;
+            }
+
+            using (var qtyForm = new FormQuantityRemove())
+            {
+                if (qtyForm.ShowDialog() == DialogResult.OK)
+                {
+                    int quantityToRemove = qtyForm.QuantityToRemove;
+
+                    _currentSale.RemoveSaleItemMultiple(itemToRemove, quantityToRemove);
+                    MessageBox.Show($"{quantityToRemove} item(s) removed.");
+
+                    RefreshCart();
+                }
             }
         }
     }
