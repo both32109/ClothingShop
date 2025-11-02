@@ -1,0 +1,6 @@
+﻿TO ADD
+Inventory - add, delete, etc.
+shopping cart - delete, etc.
+sale record - show , etc.
+
+save inventory and sale record to file.
