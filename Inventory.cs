@@ -17,15 +17,51 @@ namespace ClothingShop
             _items.Add(item);
         }
 
-        public bool RemoveItem(string id)
+        public void IncreaseQuantityOfItemIfItemAlreadyExists(string id, int quantityToIncrease)
         {
-            var item = _items.FirstOrDefault(i => i.ItemID == id);
-            if (item != null)
+            var tempItem = _items.FirstOrDefault(i => i.ItemID == id);
+
+            if (quantityToIncrease < 0)
             {
-                _items.Remove(item);
-                return true;
+                MessageBox.Show("Please Enter Valid Amount!");
+                return;
             }
-            return false;
+
+            if (tempItem != null)
+            {
+                tempItem.Quantity += quantityToIncrease;
+            }
+        }
+
+        public void RemoveItem(string id) //no use
+        {
+            var tempItem = _items.FirstOrDefault(i => i.ItemID == id);
+
+            if (tempItem != null)
+            {
+                _items.Remove(tempItem);
+            }
+        }
+
+        public void RemoveQuantityOfItem(string id, int quantityToRemove)
+        {
+            quantityToRemove = Math.Abs(quantityToRemove);
+            var tempItem = _items.FirstOrDefault(i => i.ItemID == id);
+
+            if (tempItem == null)
+            {
+                MessageBox.Show("Item not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (tempItem.Quantity >= quantityToRemove)
+            {
+                tempItem.Quantity -= quantityToRemove;
+            }
+            else
+            {
+                tempItem.Quantity = 0;
+            }
         }
 
         public Item FindItemByID(string id)
@@ -47,15 +83,13 @@ namespace ClothingShop
                 i.Size.Equals(size, StringComparison.OrdinalIgnoreCase));
         }
 
-        public bool ReduceStock(string id, int qty)
+        public Item FindItem(string brand, string type, string size, decimal price)
         {
-            var item = FindItemByID(id);
-            if (item != null && item.Quantity >= qty)  //Checks if item exists && item quantity >= quantity to reduce
-            {
-                item.Quantity -= qty;
-                return true;
-            } 
-            return false;
+            return _items.FirstOrDefault(i =>
+                i.Brand.Equals(brand, StringComparison.OrdinalIgnoreCase) && //ignores case sensitivity
+                i.Type.Equals(type, StringComparison.OrdinalIgnoreCase) &&
+                i.Size.Equals(size, StringComparison.OrdinalIgnoreCase) &&
+                i.Price == price);
         }
 
         public List<Item> GetAllItems()

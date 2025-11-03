@@ -40,6 +40,7 @@
             this.dgvInventory.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvInventory.Location = new System.Drawing.Point(12, 12);
             this.dgvInventory.Name = "dgvInventory";
+            this.dgvInventory.ReadOnly = true;
             this.dgvInventory.RowHeadersWidth = 62;
             this.dgvInventory.RowTemplate.Height = 28;
             this.dgvInventory.Size = new System.Drawing.Size(996, 426);
@@ -84,8 +85,10 @@
             this.Controls.Add(this.btnRemoveProduct);
             this.Controls.Add(this.btnAddProduct);
             this.Controls.Add(this.dgvInventory);
+            this.KeyPreview = true;
             this.Name = "FormInventory";
-            this.Text = "Form1";
+            this.Text = "Inventory";
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FormInventory_KeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.dgvInventory)).EndInit();
             this.ResumeLayout(false);
 

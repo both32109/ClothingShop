@@ -10,7 +10,7 @@ namespace ClothingShop
     {
         public Item Item { get; set; }
         public int QuantityBought { get; set; }
-        public decimal Subtotal => Item.Price * QuantityBought; ///returns price * quantity
+        public decimal Subtotal { get { return Item.Price * QuantityBought; } }
 
         public SaleItem(Item item, int qty)
         {

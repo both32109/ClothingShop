@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,10 +16,11 @@ namespace ClothingShop
         public decimal Price { get; set; }
         public int Quantity { get; set; }
 
-        public Item(string itemID, string brand, string type, string size, decimal price, int quantity)
+        public Item(string brand, string type, string size, decimal price, int quantity)
         {
-            ItemID = itemID;
-            Brand = brand;
+            TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
+            ItemID = Guid.NewGuid().ToString().Substring(0, 8).ToUpper();
+            Brand = textInfo.ToTitleCase(brand.ToLower());
             Type = type;
             Size = size;
             Price = price;

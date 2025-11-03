@@ -30,5 +30,11 @@ namespace ClothingShop
             DialogResult = DialogResult.Cancel;
             Close();
         }
+
+        private void FormAddProductToCart_KeyDown(object sender, KeyEventArgs e) //closes form when press esc
+        {
+            if (e.KeyCode == Keys.Escape)
+                this.Close();
+        }
     }
 }

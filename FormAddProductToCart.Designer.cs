@@ -40,7 +40,7 @@
             this.btnCancel.Location = new System.Drawing.Point(297, 128);
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(186, 74);
-            this.btnCancel.TabIndex = 6;
+            this.btnCancel.TabIndex = 2;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
@@ -51,7 +51,7 @@
             this.btnConfirm.Location = new System.Drawing.Point(51, 128);
             this.btnConfirm.Name = "btnConfirm";
             this.btnConfirm.Size = new System.Drawing.Size(186, 74);
-            this.btnConfirm.TabIndex = 5;
+            this.btnConfirm.TabIndex = 1;
             this.btnConfirm.Text = "Confirm";
             this.btnConfirm.UseVisualStyleBackColor = true;
             this.btnConfirm.Click += new System.EventHandler(this.btnConfirm_Click);
@@ -61,8 +61,8 @@
             this.txtQuantityToAdd.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtQuantityToAdd.Location = new System.Drawing.Point(253, 52);
             this.txtQuantityToAdd.Name = "txtQuantityToAdd";
-            this.txtQuantityToAdd.Size = new System.Drawing.Size(195, 35);
-            this.txtQuantityToAdd.TabIndex = 3;
+            this.txtQuantityToAdd.Size = new System.Drawing.Size(238, 35);
+            this.txtQuantityToAdd.TabIndex = 0;
             // 
             // label1
             // 
@@ -83,8 +83,10 @@
             this.Controls.Add(this.btnConfirm);
             this.Controls.Add(this.txtQuantityToAdd);
             this.Controls.Add(this.label1);
+            this.KeyPreview = true;
             this.Name = "FormAddProductToCart";
-            this.Text = "FormAddProductToCart";
+            this.Text = "Add Quantity";
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FormAddProductToCart_KeyDown);
             this.ResumeLayout(false);
             this.PerformLayout();
 

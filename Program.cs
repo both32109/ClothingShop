@@ -18,9 +18,9 @@ namespace ClothingShop
             SaleRecord sales = new SaleRecord();
 
             // Sample data
-            inventory.AddItem(new Item("I001", "Nike", "T-Shirt", "M", 29.99m, 20));
-            inventory.AddItem(new Item("I002", "Adidas", "Hoodie", "L", 59.99m, 15));
-            inventory.AddItem(new Item("I003", "Puma", "Jeans", "32", 49.99m, 10));
+            inventory.AddItem(new Item("Nike", "T-Shirt", "M", 29.99m, 20));
+            inventory.AddItem(new Item("Adidas", "Hoodie", "L", 59.99m, 15));
+            inventory.AddItem(new Item("Puma", "Jeans", "32", 49.99m, 10));
 
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

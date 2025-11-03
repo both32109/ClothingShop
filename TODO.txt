@@ -1,6 +1,13 @@
 ﻿TO ADD
-Inventory - add, delete, etc.
+Inventory - add, delete, etc. done
 shopping cart - delete, etc. check(might need to add delete by quantity and delete all button) done
 sale record - show , etc.
 
 save inventory and sale record to file.
+
+ofr adding stuff to inventory( need to prevent duplicate and check for case sensitive letters) done
+
+
+
+
+DONE

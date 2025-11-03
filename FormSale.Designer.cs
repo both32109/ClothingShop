@@ -44,6 +44,7 @@
             this.label6 = new System.Windows.Forms.Label();
             this.btnRemove = new System.Windows.Forms.Button();
             this.btnRemoveQuantity = new System.Windows.Forms.Button();
+            this.btnShowSaleRecord = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).BeginInit();
             this.SuspendLayout();
@@ -117,6 +118,7 @@
             // 
             // cmbSize
             // 
+            this.cmbSize.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbSize.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbSize.FormattingEnabled = true;
             this.cmbSize.Items.AddRange(new object[] {
@@ -134,6 +136,7 @@
             // 
             // cmbType
             // 
+            this.cmbType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbType.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cmbType.FormattingEnabled = true;
             this.cmbType.Items.AddRange(new object[] {
@@ -159,7 +162,7 @@
             this.btnSell.Location = new System.Drawing.Point(967, 122);
             this.btnSell.Name = "btnSell";
             this.btnSell.Size = new System.Drawing.Size(216, 82);
-            this.btnSell.TabIndex = 4;
+            this.btnSell.TabIndex = 5;
             this.btnSell.Text = "Sell";
             this.btnSell.UseVisualStyleBackColor = true;
             this.btnSell.Click += new System.EventHandler(this.btnSell_Click);
@@ -178,7 +181,7 @@
             this.btnCheckInventory.Location = new System.Drawing.Point(967, 219);
             this.btnCheckInventory.Name = "btnCheckInventory";
             this.btnCheckInventory.Size = new System.Drawing.Size(216, 82);
-            this.btnCheckInventory.TabIndex = 6;
+            this.btnCheckInventory.TabIndex = 8;
             this.btnCheckInventory.Text = "Check Inventory";
             this.btnCheckInventory.UseVisualStyleBackColor = true;
             this.btnCheckInventory.Click += new System.EventHandler(this.btnCheckInventory_Click);
@@ -189,7 +192,7 @@
             this.btnAdd.Location = new System.Drawing.Point(681, 122);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(216, 82);
-            this.btnAdd.TabIndex = 5;
+            this.btnAdd.TabIndex = 4;
             this.btnAdd.Text = "Add Product";
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
@@ -197,7 +200,6 @@
             // dgvCart
             // 
             this.dgvCart.AllowUserToAddRows = false;
-            this.dgvCart.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.dgvCart.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvCart.Location = new System.Drawing.Point(124, 470);
             this.dgvCart.Name = "dgvCart";
@@ -205,7 +207,7 @@
             this.dgvCart.RowHeadersWidth = 62;
             this.dgvCart.RowTemplate.Height = 28;
             this.dgvCart.Size = new System.Drawing.Size(998, 402);
-            this.dgvCart.TabIndex = 7;
+            this.dgvCart.TabIndex = 10;
             // 
             // label6
             // 
@@ -225,7 +227,7 @@
             this.btnRemove.Location = new System.Drawing.Point(681, 219);
             this.btnRemove.Name = "btnRemove";
             this.btnRemove.Size = new System.Drawing.Size(216, 82);
-            this.btnRemove.TabIndex = 9;
+            this.btnRemove.TabIndex = 6;
             this.btnRemove.Text = "Remove Product";
             this.btnRemove.UseVisualStyleBackColor = true;
             this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
@@ -236,16 +238,28 @@
             this.btnRemoveQuantity.Location = new System.Drawing.Point(681, 318);
             this.btnRemoveQuantity.Name = "btnRemoveQuantity";
             this.btnRemoveQuantity.Size = new System.Drawing.Size(216, 82);
-            this.btnRemoveQuantity.TabIndex = 10;
+            this.btnRemoveQuantity.TabIndex = 7;
             this.btnRemoveQuantity.Text = "Remove Product Quantity";
             this.btnRemoveQuantity.UseVisualStyleBackColor = true;
             this.btnRemoveQuantity.Click += new System.EventHandler(this.btnRemoveQuantity_Click);
+            // 
+            // btnShowSaleRecord
+            // 
+            this.btnShowSaleRecord.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnShowSaleRecord.Location = new System.Drawing.Point(967, 318);
+            this.btnShowSaleRecord.Name = "btnShowSaleRecord";
+            this.btnShowSaleRecord.Size = new System.Drawing.Size(216, 82);
+            this.btnShowSaleRecord.TabIndex = 9;
+            this.btnShowSaleRecord.Text = "Show Sale Record";
+            this.btnShowSaleRecord.UseVisualStyleBackColor = true;
+            this.btnShowSaleRecord.Click += new System.EventHandler(this.btnShowSaleRecord_Click);
             // 
             // FormSale
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1241, 895);
+            this.Controls.Add(this.btnShowSaleRecord);
             this.Controls.Add(this.btnRemoveQuantity);
             this.Controls.Add(this.btnRemove);
             this.Controls.Add(this.label6);
@@ -262,9 +276,11 @@
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.txtBrand);
+            this.KeyPreview = true;
             this.Name = "FormSale";
             this.Text = "Enter Product";
             this.Load += new System.EventHandler(this.Form1_Load);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FormSale_KeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.numQuantity)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).EndInit();
             this.ResumeLayout(false);
@@ -290,6 +306,7 @@
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button btnRemove;
         private System.Windows.Forms.Button btnRemoveQuantity;
+        private System.Windows.Forms.Button btnShowSaleRecord;
     }
 }
 

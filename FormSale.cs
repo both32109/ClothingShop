@@ -59,16 +59,6 @@ namespace ClothingShop
                 return;
             }
 
-            // Deduct stock for all sold items
-            foreach (var si in _currentSale.ItemsSold)
-            {
-                var item = _inventory.FindItemByID(si.Item.ItemID);
-                if (item != null)
-                {
-                    _inventory.ReduceStock(item.ItemID, si.QuantityBought);
-                }
-            }
-
             // Record sale
             _record.AddSale(_currentSale);
 
@@ -87,8 +77,8 @@ namespace ClothingShop
                 // Show the form and WAIT for user to finish selecting an item
                 if (invForm.ShowDialog() == DialogResult.OK)
                 {
-                    Item itemToBuy = invForm.ItemToBuy;
-                    int quantityToAdd = invForm.QuantityToAdd;
+                    Item itemToBuy = invForm.ItemToAddToCart;
+                    int quantityToAdd = invForm.QuantityToAddToCart;
 
                     // Create and add SaleItem to the current sale
                     var tempSaleItem = new SaleItem(itemToBuy, quantityToAdd);
@@ -172,6 +162,7 @@ namespace ClothingShop
             {
                 _currentSale.RemoveSaleItem(itemToRemove);
                 dgvCart.Rows.Remove(selectedRow);
+                _inventory.IncreaseQuantityOfItemIfItemAlreadyExists(itemToRemove.Item.ItemID, itemToRemove.QuantityBought);
                 MessageBox.Show("Item removed.");
             }
             else
@@ -200,14 +191,32 @@ namespace ClothingShop
             {
                 if (qtyForm.ShowDialog() == DialogResult.OK)
                 {
-                    int quantityToRemove = qtyForm.QuantityToRemove;
+                    int quantityToRemove = Math.Abs(qtyForm.QuantityToRemove);
+
+                    if(itemToRemove.QuantityBought < quantityToRemove)
+                    {
+                        MessageBox.Show("Invalid Amount");
+                        return;
+                    }
 
                     _currentSale.RemoveSaleItemMultiple(itemToRemove, quantityToRemove);
+                    _inventory.IncreaseQuantityOfItemIfItemAlreadyExists(itemToRemove.Item.ItemID, quantityToRemove);
                     MessageBox.Show($"{quantityToRemove} item(s) removed.");
 
                     RefreshCart();
                 }
             }
+        }
+
+        private void btnShowSaleRecord_Click(object sender, EventArgs e)
+        {
+            new FrmSaleRecord(_record).ShowDialog();
+        }
+
+        private void FormSale_KeyDown(object sender, KeyEventArgs e) //closes form when esc pressed
+        {
+            if (e.KeyCode == Keys.Escape)
+                this.Close();
         }
     }
 }

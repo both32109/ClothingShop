@@ -83,8 +83,10 @@
             this.Controls.Add(this.btnConfirm);
             this.Controls.Add(this.txtQuantityToRemove);
             this.Controls.Add(this.label1);
+            this.KeyPreview = true;
             this.Name = "FormQuantityRemove";
-            this.Text = "FormQuantityRemove";
+            this.Text = "Remove Quantity";
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.FormQuantityRemove_KeyDown);
             this.ResumeLayout(false);
             this.PerformLayout();
 
