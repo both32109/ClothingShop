@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ClothingShop
 {
-    public partial class FormQuantityRemove : Form
+    public partial class FormQuantityRemove : Form //form for getting quantity input for removing
     {
-        public int QuantityToRemove { get { return Convert.ToInt32(txtQuantityToRemove.Text); } }// public getter
+        public int QuantityToRemove { get { return Convert.ToInt32(txtQuantityToRemove.Text); } }// public getter for use in other forms
 
         public FormQuantityRemove()
         {

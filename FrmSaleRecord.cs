@@ -10,10 +10,10 @@ using System.Windows.Forms;
 
 namespace ClothingShop
 {
-    public partial class FrmSaleRecord : Form
+    public partial class FrmSaleRecord : Form //form for showing total revenue and sales record; read/write from json file
     {
         private SaleRecord saleRecord;
-        private string filePath = "sales.json";
+        private string filePath = "salesRecord.json"; 
 
         public FrmSaleRecord(SaleRecord saleRecordFromFormSale)
         {
@@ -21,22 +21,21 @@ namespace ClothingShop
             saleRecord = saleRecordFromFormSale;
         }
 
-        private void FrmSaleRecord_Load(object sender, EventArgs e)
+        private void FrmSaleRecord_Load(object sender, EventArgs e) //when this form loads
         {
-            LoadSales();
-            SaveSalesToFile();
+            LoadSales(); //load sales record to table
         }
 
-        private void SaveSalesToFile()
+        private void SaveSalesToFile() //save to file
         {
             saleRecord.SaveToFile(filePath);
         }
 
-        private void LoadSales()
+        private void LoadSales() //load sales record to table
         {
             saleRecord.LoadFromFile(filePath);
-            dgvViewSales.DataSource = null;
-            dgvViewSales.DataSource = saleRecord.GetAllSales();
+            dgvViewSales.DataSource = null; //empty table
+            dgvViewSales.DataSource = saleRecord.GetAllSales(); //load sales record to table
             lblTotalRevenue.Text = $"Total Revenue: ${saleRecord.GetTotalRevenue():0.00}";
         }
 

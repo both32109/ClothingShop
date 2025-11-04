@@ -10,9 +10,9 @@ using System.Windows.Forms;
 
 namespace ClothingShop
 {
-    public partial class FrmQuantityAdd : Form
+    public partial class FrmQuantityAdd : Form //form for getting quantity input for adding
     {
-        public int QuantityToAdd { get { return Convert.ToInt32(txtQuantityToAdd.Text); } }// public getter
+        public int QuantityToAdd { get { return Convert.ToInt32(txtQuantityToAdd.Text); } }// quantity public getter for use in other forms
 
         public FrmQuantityAdd()
         {

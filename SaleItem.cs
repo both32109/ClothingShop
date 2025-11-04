@@ -9,18 +9,18 @@ namespace ClothingShop
     public class SaleItem //class for calculating subtotal of item price * quantity, and generate detail of this transaction
     {
         public Item Item { get; set; }
-        public int QuantityBought { get; set; }
-        public decimal Subtotal { get { return Item.Price * QuantityBought; } }
+        public int QuantityInCart { get; set; }
+        public decimal Subtotal { get { return Item.Price * QuantityInCart; } }
 
         public SaleItem(Item item, int qty)
         {
             Item = item;
-            QuantityBought = qty;
+            QuantityInCart = qty;
         }
 
-        public override string ToString()
+        public override string ToString() //return SaleItem detail
         {
-            return $"{Item.Brand} {Item.Type} ({Item.Size}) x{QuantityBought} = ${Subtotal:F2}";
+            return $"{Item.Brand} {Item.Type} ({Item.Size}) x{QuantityInCart} = ${Subtotal:F2}";
         }
     }
 }

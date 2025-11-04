@@ -87,10 +87,10 @@
             "L",
             "XL",
             "XXL"});
-            this.cmbSize.Location = new System.Drawing.Point(336, 345);
+            this.cmbSize.Location = new System.Drawing.Point(336, 276);
             this.cmbSize.Name = "cmbSize";
             this.cmbSize.Size = new System.Drawing.Size(107, 37);
-            this.cmbSize.TabIndex = 3;
+            this.cmbSize.TabIndex = 2;
             // 
             // label5
             // 
@@ -123,9 +123,9 @@
             this.label3.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label3.Location = new System.Drawing.Point(89, 348);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(129, 29);
+            this.label3.Size = new System.Drawing.Size(138, 29);
             this.label3.TabIndex = 12;
-            this.label3.Text = "Enter Size:";
+            this.label3.Text = "Enter Price:";
             // 
             // label2
             // 
@@ -189,17 +189,17 @@
             this.label6.ForeColor = System.Drawing.SystemColors.ControlText;
             this.label6.Location = new System.Drawing.Point(89, 279);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(138, 29);
+            this.label6.Size = new System.Drawing.Size(129, 29);
             this.label6.TabIndex = 17;
-            this.label6.Text = "Enter Price:";
+            this.label6.Text = "Enter Size:";
             // 
             // txtPrice
             // 
             this.txtPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPrice.Location = new System.Drawing.Point(336, 276);
+            this.txtPrice.Location = new System.Drawing.Point(336, 345);
             this.txtPrice.Name = "txtPrice";
             this.txtPrice.Size = new System.Drawing.Size(185, 35);
-            this.txtPrice.TabIndex = 2;
+            this.txtPrice.TabIndex = 3;
             // 
             // FormAddNewProductToInventory
             // 

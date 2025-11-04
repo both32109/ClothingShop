@@ -18,18 +18,13 @@ namespace ClothingShop
 
         public Item(string brand, string type, string size, decimal price, int quantity)
         {
-            TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo;
+            TextInfo textInfo = CultureInfo.CurrentCulture.TextInfo; 
             ItemID = Guid.NewGuid().ToString().Substring(0, 8).ToUpper();
-            Brand = textInfo.ToTitleCase(brand.ToLower());
+            Brand = textInfo.ToTitleCase(brand.ToLower()); //Always capitalize first letter and first letters after space
             Type = type;
             Size = size;
             Price = price;
             Quantity = quantity;
-        }
-
-        public override string ToString() //could use more work
-        {
-            return $"{Brand} {Type} ({Size}) - ${Price:F2} ({Quantity} left)";
         }
     }
 }

@@ -55,12 +55,6 @@
     <Compile Include="FormAddNewProductToInventory.Designer.cs">
       <DependentUpon>FormAddNewProductToInventory.cs</DependentUpon>
     </Compile>
-    <Compile Include="FormAddProductToCart.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FormAddProductToCart.Designer.cs">
-      <DependentUpon>FormAddProductToCart.cs</DependentUpon>
-    </Compile>
     <Compile Include="FormInventory.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -100,9 +94,6 @@
     <Compile Include="SaleRecord.cs" />
     <EmbeddedResource Include="FormAddNewProductToInventory.resx">
       <DependentUpon>FormAddNewProductToInventory.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FormAddProductToCart.resx">
-      <DependentUpon>FormAddProductToCart.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FormInventory.resx">
       <DependentUpon>FormInventory.cs</DependentUpon>

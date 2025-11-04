@@ -8,6 +8,6 @@ save inventory and sale record to file.
 ofr adding stuff to inventory( need to prevent duplicate and check for case sensitive letters) done
 
 
-
+file = bin/debug/salesRecord.json
 
 DONE

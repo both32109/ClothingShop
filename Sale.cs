@@ -9,60 +9,65 @@ namespace ClothingShop
 {
     public class Sale //class for totaling price and generating receipt
     {
-        public string SaleId { get; set; }
+        public string SaleId { get; set; } //unique ID for each complete transaction
         public DateTime Date { get; set; }
-        public List<SaleItem> ItemsSold { get; private set; }
-        public decimal TotalAmount => ItemsSold.Sum(i => i.Subtotal); //sums subtotal of all items in ItemsSold list
+        public List<SaleItem> ShoppingCart { get; private set; } //Items in shopping cart
+        public decimal TotalAmount => ShoppingCart.Sum(i => i.Subtotal); //sums subtotal of all items in ItemsSold list
 
         public Sale()
         {
             SaleId = Guid.NewGuid().ToString().Substring(0,8).ToUpper(); //Generates unique ID 8 char length and capitalized
             Date = DateTime.Now;
-            ItemsSold = new List<SaleItem>();
+            ShoppingCart = new List<SaleItem>();
         }
 
-        public void AddSaleItem(SaleItem saleItem)
+        public void AddSaleItem(SaleItem saleItem) //Add item customer want to buy to shopping cart
         {
-            var existingItem = ItemsSold.FirstOrDefault(i => i.Item.ItemID == saleItem.Item.ItemID);
+            SaleItem existingItem = FindItemByID(saleItem.Item.ItemID); //check if item already exists in 
 
-            if (existingItem != null)
+            if (existingItem != null) //if exists, increase quantity
             {
-                existingItem.QuantityBought += saleItem.QuantityBought;
+                existingItem.QuantityInCart += saleItem.QuantityInCart;
             }
             else
             {
-                ItemsSold.Add(saleItem);
+                ShoppingCart.Add(saleItem); //else add new item to cart
             }
         }
 
-        public void RemoveSaleItem(SaleItem saleItem)
+        public void RemoveSaleItem(SaleItem saleItem) //remove item from cart
         {
-            var existingItem = ItemsSold.FirstOrDefault(i => i.Item.ItemID == saleItem.Item.ItemID);
+            SaleItem existingItem = FindItemByID(saleItem.Item.ItemID);
 
-            if (existingItem != null)
+            if (existingItem != null) //if item exists in cart, remove
             {
-                ItemsSold.Remove(saleItem);
+                ShoppingCart.Remove(saleItem);
                 return;
             }
-            MessageBox.Show("Item does not exist.");
+            MessageBox.Show("Item does not exist."); // only show if item doesnt exist
         }
 
-        public void RemoveSaleItemMultiple(SaleItem saleItem,int qty)
+        public void RemoveSaleItemMultiple(SaleItem saleItem,int qty) //remove item from cart by amount
         {
-            var existingItem = ItemsSold.FirstOrDefault(i => i.Item.ItemID == saleItem.Item.ItemID);
+            SaleItem existingItem = FindItemByID(saleItem.Item.ItemID);
 
             if (existingItem != null)
             {
-                existingItem.QuantityBought -= qty;
+                existingItem.QuantityInCart -= qty; //reduce quantityInCart by quantity entered
             }
 
-            if (existingItem.QuantityBought <= 0)
+            if (existingItem.QuantityInCart <= 0) //if quantityInCart reaches 0 or negative, remove item from shopping cart
             {
-                ItemsSold.Remove(existingItem);
+                ShoppingCart.Remove(existingItem);
             }
         }
 
-        public string GenerateReceipt()
+        public SaleItem FindItemByID(string itemID) //find item in shopping cart by ID
+        {
+            return ShoppingCart.FirstOrDefault(itemSold => itemSold.Item.ItemID == itemID);
+        }
+
+        public string GenerateReceipt() //generate receipt
         {
             var sb = new StringBuilder();
             sb.AppendLine("========= Clothing Shop =========");
@@ -70,7 +75,7 @@ namespace ClothingShop
             sb.AppendLine($"Date:    {Date}");
             sb.AppendLine("---------------------------------");
 
-            foreach (var item in ItemsSold)
+            foreach (var item in ShoppingCart)
             {
                 sb.AppendLine(item.ToString());
             }

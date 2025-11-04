@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace ClothingShop
 {
-    public partial class FormAddNewProductToInventory : Form
+    public partial class FormAddNewProductToInventory : Form //form for adding new items to inventory
     {
         public string Brand { get { return txtBrand.Text.Trim(); } }
         public string Type { get { return cmbType.Text.Trim(); } }
@@ -23,7 +23,7 @@ namespace ClothingShop
             InitializeComponent();
         }
 
-        public Item CreateItem()
+        public Item CreateItem() 
         {
             return new Item(Brand, Type, Size, Price, Quantity);
         }
