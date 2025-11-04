@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace ClothingShop
 {
-    public partial class FormInventory : Form //form for displaying and managing inventory
+    public partial class FormInventory : Form, IValidate //form for displaying and managing inventory
     {
         private readonly Inventory _inventory = new Inventory();
         private string filePath = "inventory.json";
@@ -20,7 +20,6 @@ namespace ClothingShop
         public FormInventory(Inventory inventory)
         {
             InitializeComponent();
-            //_inventory.LoadFromFile(filePath);
             _inventory = inventory;
             RefreshGrid();
         }
@@ -95,12 +94,11 @@ namespace ClothingShop
             {
                 if (addProductToInventoryForm.ShowDialog() == DialogResult.OK)
                 {
-                    Item newItemToAdd = addProductToInventoryForm.CreateItem(); //get item
-                    Item existingItem = _inventory.FindItem(newItemToAdd.Brand, newItemToAdd.Type, newItemToAdd.Size, newItemToAdd.Price); //check if new item already exists or matches any item in inventory
+                    Item newItemToAdd = addProductToInventoryForm.CreateItem(); //get item //check if new item already exists or matches any item in inventory
 
-                    if (existingItem != null) //if new item already exists; increase stock
+                    if (CheckIfItemExists(newItemToAdd)) //if new item already exists; increase stock
                     {
-                        _inventory.IncreaseQuantityOfItemIfItemAlreadyExists(existingItem.ItemID, newItemToAdd.Quantity);
+                        _inventory.IncreaseQuantityOfItemIfItemAlreadyExists(newItemToAdd.ItemID, newItemToAdd.Quantity);
                         _inventory.SaveToFile(filePath);
                         RefreshGrid();
 
@@ -152,22 +150,27 @@ namespace ClothingShop
             return true;
         }
 
+        public bool CheckIfItemExists(Item item)
+        {
+            Item existingItem = _inventory.FindItem(item.Brand, item.Type, item.Size, item.Price);
+
+            if (existingItem == null) //if it doesnt exist
+            {
+                MessageBox.Show("Item not found in the cart.");
+                return false;
+            }
+            return true;
+        }
+
+        public bool CheckIfItemExists() // interface method not implemented
+        {
+            throw new NotImplementedException();
+        }
+
         private void FormInventory_KeyDown(object sender, KeyEventArgs e) //closes when press esc
         {
             if (e.KeyCode == Keys.Escape)
                 this.Close();
-        }
-
-        private void SaveInventoryToFile() //save to file
-        {
-            _inventory.SaveToFile(filePath);
-        }
-
-        private void LoadInventory() //load inventory to table
-        {
-            _inventory.LoadFromFile(filePath);
-            dgvInventory.DataSource = null; //empty table
-            dgvInventory.DataSource = _inventory.GetAllItems(); //load inventory to table
         }
     }
 }

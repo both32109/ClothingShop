@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace ClothingShop
 {
-    public partial class FormSale : Form //form for handling sales; main form
+    public partial class FormSale : Form, IValidate //form for handling sales; main form
     {
         private readonly Inventory _inventory = new Inventory(); //holds items
         private readonly SaleRecord _record; //holds sales made
@@ -65,11 +65,8 @@ namespace ClothingShop
 
             var existingItem = _inventory.FindItem(brand, type, size); //finds item that matches data inside _inventory
 
-            if (existingItem == null) //Checks if item exists in _inventory
-            {
-                MessageBox.Show("Item not found!");
+            if (!CheckIfItemExists(existingItem))//Checks if item exists in _inventory
                 return;
-            }
 
             if (!int.TryParse(numQuantity.Text, out int quantityToAdd) || quantityToAdd <= 0) //Check quantity inputted <= 0
             {
@@ -209,9 +206,21 @@ namespace ClothingShop
             return true;
         }
 
-        private bool CheckIfItemExists() // check if shopping cart(_currentSale) has the item
+        public bool CheckIfItemExists() // check if shopping cart(_currentSale) has the item
         {
             if (getShoppingCartItem() == null) //if it doesnt exist
+            {
+                MessageBox.Show("Item not found in the cart.");
+                return false;
+            }
+            return true;
+        }
+
+        public bool CheckIfItemExists(Item item) 
+        {
+            Item existingItem = _inventory.FindItem(item.Brand, item.Type, item.Size, item.Price);
+
+            if (existingItem == null) //if it doesnt exist
             {
                 MessageBox.Show("Item not found in the cart.");
                 return false;

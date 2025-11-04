@@ -7,7 +7,7 @@ using System.Security.Policy;
 
 namespace ClothingShop
 {
-    public class SaleRecord //class for managing sale record
+    public class SaleRecord : IReadWriteFile //class for managing sale record
     {
         private readonly List<Sale> _sales = new List<Sale>(); //list of completed sales/transactions made
 

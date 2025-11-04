@@ -10,7 +10,7 @@ using System.Windows.Forms;
 
 namespace ClothingShop
 {
-    public class Inventory //stores items and manage them
+    public class Inventory : IReadWriteFile //stores items and manage them
     {
         private List<Item> _items = new List<Item>();
 
